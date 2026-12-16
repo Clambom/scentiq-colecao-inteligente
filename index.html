@@ -356,7 +356,10 @@ function renderVagas(){
 renderVagas();
 /* ============================================ */
 let DATA={perfumes:[],relationships:[]}, bySlug={}, cat="todos";
+const TEST_HASH="41615a38c6324bc860d52ee6ee148829f08ba672817bd5e201b9bb474f0ef206";
 let unlocked = localStorage.getItem("scentiq_founder")==="1";
+(async()=>{const t=new URLSearchParams(location.search).get("teste"); if(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); const hh=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); if(hh===TEST_HASH && !localStorage.getItem("scentiq_trial_exp")) localStorage.setItem("scentiq_trial_exp",String(Date.now()+24*60*60*1000));}
+const exp=+localStorage.getItem("scentiq_trial_exp")||0; if(exp>Date.now()){unlocked=true; const n=document.querySelector("#demoNote"); if(n)n.textContent="Teste gratuito ativo neste aparelho por 24h: catálogo completo liberado. Depois o acesso trava."; render();} else if(exp){localStorage.removeItem("scentiq_trial_exp"); if(localStorage.getItem("scentiq_founder")!=="1")unlocked=false; render();}})();
 let collection = JSON.parse(localStorage.getItem("scentiq_collection")||"{}");
 const $=s=>document.querySelector(s), money=v=>v==null?"—":"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2});
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
