@@ -104,6 +104,18 @@ section[id]{scroll-margin-top:86px}
 h3.gold-title{font-size:1.38rem;line-height:1.18;margin:.2em 0 .55em;letter-spacing:.01em}
 .perf-name{font-weight:700}
 h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
+
+/* Comparar qualquer dois — mecanismo próprio ScentIQ, sem copiar concorrente */
+.cmp-box{border:1px solid var(--gold);border-radius:22px;padding:24px;background:linear-gradient(160deg,#1a160d,#101010)}
+.cmp-pickers{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}
+.cmp-pickers label{font-weight:800;color:var(--gold);display:block;margin-bottom:6px}
+.cmp-vs{align-self:center;color:var(--gold);font-family:"Playfair Display",serif;font-size:1.6rem;text-align:center}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.cmp-col{background:linear-gradient(160deg,#1b1b1b,#101010);border:1px solid #4a3d18;border-radius:20px;padding:18px}
+.cmp-col .bottle-frame{margin:0 auto 12px}
+.cmp-verdict{border:1px dashed var(--gold);border-radius:18px;padding:18px;margin-top:16px;background:#15120b}
+.cmp-range{font-size:1.5rem;font-weight:800}
+@media(max-width:640px){.cmp-pickers{grid-template-columns:1fr}.cmp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
@@ -234,6 +246,25 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
  <div class="cta-row"><a class="btn" href="#demo">Explorar a demonstração</a><a class="btn alt" href="#assistente">Perguntar ao Assistente IA</a></div>
 </section>
 
+
+<section id="comparar">
+ <p class="eyebrow">Comparar qualquer dois</p>
+ <h2 class="gold-title">Coloque dois perfumes frente a frente</h2>
+ <p class="lead">Escolha qualquer dois dos 503 perfumes do catálogo e veja onde eles se parecem, onde diferem e para quem cada um serve. A semelhança é uma <b>faixa estimada</b> calculada das nossas notas, acordes, família, ocasiões e estações — percepção, nunca clone idêntico.</p>
+ <div class="cmp-box">
+  <div class="cmp-pickers">
+   <div><label for="cmpA">Primeiro perfume</label><input id="cmpA" list="cmpList" type="search" placeholder="Ex.: Creed Aventus" autocomplete="off"></div>
+   <div class="cmp-vs" aria-hidden="true">×</div>
+   <div><label for="cmpB">Segundo perfume</label><input id="cmpB" list="cmpList" type="search" placeholder="Ex.: Armaf Club de Nuit Intense Man" autocomplete="off"></div>
+  </div>
+  <datalist id="cmpList"></datalist>
+  <p style="text-align:center;margin:18px 0 4px"><button class="btn" id="cmpGo">Comparar</button></p>
+  <h3 class="gold-title" style="margin-top:22px">Confrontos populares</h3>
+  <p class="small mut">Batalhas reais da nossa curadoria. Toque para abrir a comparação.</p>
+  <div class="chips" id="cmpPopular"></div>
+  <div id="cmpResult" aria-live="polite"><p class="mut">Escolha dois perfumes acima ou toque num confronto popular.</p></div>
+ </div>
+</section>
 <section id="demo">
  <h2>Demonstração</h2>
  <p class="mut" id="demoNote">Na demonstração você explora uma amostra do catálogo. O acesso de membro pioneiro libera os 503 perfumes e todas as batalhas.</p>
@@ -359,7 +390,7 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
  <div class="card"><h3>O contratipo é idêntico ao original?</h3><p>Não prometemos isso. Mostramos alternativa de perfil semelhante, com faixa estimada de semelhança e consenso de quem comparou. Pele, lote e maceração mudam o resultado.</p></div>
  <div class="card"><h3>Os preços são garantidos?</h3><p>Não. São estimativas do mercado brasileiro em dezembro de 2026. Confira sempre na loja antes de comprar, pois o preço pode mudar.</p></div>
  <div class="card"><h3>Fixação e projeção são medidas em laboratório?</h3><p>Não. São percepções relatadas e curadoria editorial em escala comparativa. Use como guia, teste na sua pele — decant antes do frasco quando o risco for alto.</p></div>
- <div class="card"><h3>Como recebo o acesso?</h3><p>Após a confirmação do pagamento, você recebe o código de membro pioneiro e libera o catálogo completo nesta página, no celular ou computador, sem instalar nada.</p></div>
+ <div class="card"><h3>Como recebo o acesso?</h3><p>Após a confirmação do pagamento, entre nesta página com o mesmo e-mail usado na compra, criando sua senha ou pelo link mágico enviado ao e-mail. O catálogo completo libera no celular ou computador, sem instalar nada. O código de membro pioneiro continua valendo como reserva.</p></div>
 
  <details class="card"><summary>Preciso instalar aplicativo?</summary><p>Não. O ScentIQ funciona no navegador do celular ou computador e pode ser adicionado à tela inicial. A demonstração é gratuita nesta página.</p></details>
  <details class="card"><summary>Minha pergunta ao Assistente fica privada?</summary><p>Sim. Sua pergunta é usada só para montar a resposta aqui no ScentIQ.</p></details>
@@ -425,7 +456,7 @@ async function load(){
  const gens=[["todos","Todos"],["masculino","Masculino"],["feminino","Feminino"],["unissex","Compartilhável"]];
  $("#genders").innerHTML=gens.map(([v,l])=>`<button class="chip ${v===gender?'on':''}" data-gender="${v}">${l}</button>`).join("");
  document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll("[data-gender]").forEach(x=>x.classList.toggle("on",x.dataset.gender===gender));render();});
- render(); diag();
+ render(); diag(); initCompare();
 }
 function load2(){document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===cat));render();}
 function visible(){
@@ -607,6 +638,95 @@ $("#aiQ").addEventListener("keydown",e=>{if(e.key==="Enter")askAI($("#aiQ").valu
 document.querySelectorAll("[data-ai]").forEach(b=>b.onclick=()=>{$("#aiQ").value=b.dataset.ai;askAI(b.dataset.ai);});
 
 
+
+/* Comparar qualquer dois: faixa estimada dos dados ScentIQ */
+function cmpResolve(text){
+ const t=norm((text||"").trim()); if(!t)return null;
+ return DATA.perfumes.find(p=>norm(p.brand+" "+p.name)===t)
+  || DATA.perfumes.find(p=>norm(p.name)===t)
+  || findPerfume(text);
+}
+function cmpSet(arr){return new Set((arr||[]).map(x=>norm(x)).filter(Boolean));}
+function cmpJaccard(a,b){if(!a.size&&!b.size)return 0;let inter=0;a.forEach(x=>{if(b.has(x))inter++;});return inter/(a.size+b.size-inter);}
+function cmpCosine(a,b,keys){let dot=0,na=0,nb=0;keys.forEach(k=>{const x=a?.[k]||0,y=b?.[k]||0;dot+=x*y;na+=x*x;nb+=y*y;});return na&&nb?dot/Math.sqrt(na*nb):0;}
+function cmpSimilarity(a,b){
+ const notesA=cmpSet([...(a.notes?.top||[]),...(a.notes?.heart||[]),...(a.notes?.base||[])]);
+ const notesB=cmpSet([...(b.notes?.top||[]),...(b.notes?.heart||[]),...(b.notes?.base||[])]);
+ const accA=cmpSet(a.accords), accB=cmpSet(b.accords);
+ const famA=cmpSet((a.family||"").split(/\s+/)), famB=cmpSet((b.family||"").split(/\s+/));
+ const score=Math.round(100*(0.40*cmpJaccard(notesA,notesB)+0.25*cmpJaccard(accA,accB)+0.15*cmpJaccard(famA,famB)
+  +0.10*cmpCosine(a.occ,b.occ,["trabalho","encontro","festa_balada","formal_gala","esporte"])
+  +0.10*cmpCosine(a.sea,b.sea,["primavera","verao","outono","inverno"])));
+ const lo=Math.max(0,score-7), hi=Math.min(100,Math.max(score+7,lo+5));
+ const sharedNotes=[...(a.notes?.top||[]),...(a.notes?.heart||[]),...(a.notes?.base||[])].filter(n=>notesB.has(norm(n)));
+ const sharedAcc=(a.accords||[]).filter(n=>accB.has(norm(n)));
+ return {score,lo,hi,sharedNotes:[...new Set(sharedNotes)],sharedAcc};
+}
+function cmpBest(obj,labels){let best=null;Object.entries(labels).forEach(([k,l])=>{const v=obj?.[k]||0;if(!best||v>best[1])best=[l,v];});return best;}
+function cmpColumn(p){
+ const occ=cmpBest(p.occ,{trabalho:"trabalho/escritório",encontro:"encontro",festa_balada:"festa",formal_gala:"formal",esporte:"esporte"});
+ const sea=cmpBest(p.sea,{primavera:"primavera",verao:"verão",outono:"outono",inverno:"inverno"});
+ return `<article class="cmp-col">
+  ${bottleFrame(p)}
+  <p class="perf-brand" style="text-align:center">${esc(p.brand)}</p>
+  <h3 class="perf-name" style="text-align:center">${esc(p.name)}</h3>
+  <p class="perf-family" style="text-align:center">${esc(p.family||"")}${p.gender?" · "+esc(p.gender):""}</p>
+  <p style="text-align:center"><span class="cat-seal">${CAT_LABEL[p.cat]||esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="cat-seal">Árabe</span>':""}</p>
+  <p style="text-align:center"><b class="gold" style="font-size:1.35rem">${money(p.price)}</b> <span class="mut small">preço médio estimado${p.vol?" / "+p.vol+" ml":""}; pode mudar na loja</span></p>
+  <h4 class="gold-title">Notas</h4>
+  <p class="small"><b>Topo:</b> ${esc((p.notes?.top||[]).join(", ")||"—")}<br><b>Coração:</b> ${esc((p.notes?.heart||[]).join(", ")||"—")}<br><b>Fundo:</b> ${esc((p.notes?.base||[]).join(", ")||"—")}</p>
+  <p>${(p.accords||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join("")}</p>
+  <h4 class="gold-title">Desempenho relatado</h4>
+  ${bars(p.perf,{longevity:"Fixação",projection:"Projeção"})}
+  <h4 class="gold-title">Ocasiões e estações</h4>
+  ${bars(p.occ,{trabalho:"Trabalho",encontro:"Encontro",festa_balada:"Festa",formal_gala:"Formal",esporte:"Esporte"})}
+  ${bars(p.sea,{primavera:"Primavera",verao:"Verão",outono:"Outono",inverno:"Inverno"})}
+  <p class="small">Brilha mais em <b>${occ?occ[0]:"—"}</b> e no <b>${sea?sea[0]:"—"}</b>.${(p.sea?.verao||0)>=65?" Aguenta bem o calor brasileiro relatado.":(p.sea?.verao||0)<=40?" Cautela no calor brasileiro: dose menor.":""}</p>
+  ${p.risk?`<p class="small">⚠ Risco de compra às cegas: ${esc(p.risk)}</p>`:""}
+  ${p.alert?`<p class="small">⚠ ${esc(p.alert)}</p>`:""}
+ </article>`;
+}
+function compareSlugs(slugA,slugB){
+ const a=bySlug[slugA], b=bySlug[slugB], box=$("#cmpResult");
+ if(!a||!b){box.innerHTML='<p class="mut">Não achei um dos perfumes. Confira o nome e tente de novo.</p>';return;}
+ $("#cmpA").value=a.brand+" "+a.name; $("#cmpB").value=b.brand+" "+b.name;
+ const sim=cmpSimilarity(a,b);
+ const rel=DATA.relationships.find(r=>(r.original_slug===a.slug&&r.alternative_slug===b.slug)||(r.original_slug===b.slug&&r.alternative_slug===a.slug));
+ const relLabel={alternativa_direta:"Alternativa direta",mesma_vibe:"Mesma vibe",mesmo_universo:"Mesmo universo",divergente:"Divergente — cuidado",evidencia_insuficiente:"Evidência insuficiente"};
+ const cheaper=(a.price&&b.price&&a.price!==b.price)?(a.price<b.price?a:b):null;
+ const stronger=((a.perf?.longevity||0)+(a.perf?.projection||0))===((b.perf?.longevity||0)+(b.perf?.projection||0))?null:(((a.perf?.longevity||0)+(a.perf?.projection||0))>((b.perf?.longevity||0)+(b.perf?.projection||0))?a:b);
+ box.innerHTML=`
+  <div class="cmp-verdict" style="text-align:center">
+   <p class="eyebrow">Semelhança de perfil estimada</p>
+   <p class="cmp-range gold">${rel&&rel.similarity_range?rel.similarity_range[0]+"–"+rel.similarity_range[1]+"%":sim.lo+"–"+sim.hi+"%"}</p>
+   <p class="small mut">${rel&&rel.similarity_range?"Faixa da nossa curadoria para este par; pelo perfil calculado das notas e acordes, "+sim.lo+"–"+sim.hi+"%.":"Faixa calculada das nossas notas, acordes, família, ocasiões e estações."} É percepção estimada, não clone idêntico: pele, lote e maceração mudam o resultado.</p>
+   ${rel?`<p><span class="badge">${relLabel[rel.relation_type]||"Relação curada"}</span> <span class="small">Na nossa curadoria, semelhança estimada ${rel.similarity_range?rel.similarity_range[0]+"–"+rel.similarity_range[1]+"%":"—"}${rel.consensus?" · consenso "+esc(rel.consensus):""}.</span></p>`:""}
+  </div>
+  <div class="cmp-grid">${cmpColumn(a)}${cmpColumn(b)}</div>
+  <div class="cmp-verdict">
+   <h3 class="gold-title">Veredito simples</h3>
+   <p><b>Onde parecem:</b> ${sim.sharedNotes.length?"notas em comum — "+esc(sim.sharedNotes.slice(0,6).join(", "))+".":"poucas notas em comum na pirâmide."} ${sim.sharedAcc.length?"Acordes em comum: "+esc(sim.sharedAcc.join(", "))+".":""}</p>
+   <p><b>Onde diferem:</b> ${esc(a.name)} é ${esc((a.family||"").toLowerCase())}; ${esc(b.name)} é ${esc((b.family||"").toLowerCase())}.${stronger?" Desempenho relatado mais forte: "+esc(stronger.brand)+" "+esc(stronger.name)+".":" Desempenho relatado parecido."}${cheaper?" Preço médio estimado menor: "+esc(cheaper.brand)+" "+esc(cheaper.name)+" ("+money(cheaper.price)+").":""}</p>
+   <p><b>Para quem cada um serve:</b> escolha pelo uso que aparece em cada coluna — ocasião, estação e dose no calor pesam mais que a faixa. Quando o risco for alto, teste na pele ou com decant antes do frasco.</p>
+  </div>`;
+ box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.compareSlugs=compareSlugs;
+function initCompare(){
+ $("#cmpList").innerHTML=DATA.perfumes.map(p=>`<option value="${esc(p.brand+" "+p.name)}"></option>`).join("");
+ const popular=DATA.relationships
+  .filter(r=>r.relation_type==="alternativa_direta"&&(r.consensus==="forte"||r.consensus==="medio")&&bySlug[r.original_slug]&&bySlug[r.alternative_slug])
+  .sort((x,y)=>(y.consensus==="forte")-(x.consensus==="forte"))
+  .slice(0,12);
+ $("#cmpPopular").innerHTML=popular.map(r=>{const a=bySlug[r.original_slug],b=bySlug[r.alternative_slug];
+  return `<button class="chip" onclick="compareSlugs('${a.slug}','${b.slug}')">${esc(a.name)} × ${esc(b.name)}</button>`;}).join("");
+ $("#cmpGo").onclick=()=>{
+  const a=cmpResolve($("#cmpA").value), b=cmpResolve($("#cmpB").value);
+  if(!a||!b){$("#cmpResult").innerHTML='<p class="mut">Escolha dois perfumes do catálogo para comparar. Comece digitando o nome e toque na sugestão.</p>';return;}
+  if(a.slug===b.slug){$("#cmpResult").innerHTML='<p class="mut">Você escolheu o mesmo perfume dos dois lados. Troque um deles para ver a comparação.</p>';return;}
+  compareSlugs(a.slug,b.slug);
+ };
+}
 ["q","occ","maxp"].forEach(id=>$("#"+id).addEventListener("input",render));
 $("#unlock").onclick=async()=>{
  const code=$("#code").value.trim().toUpperCase();
