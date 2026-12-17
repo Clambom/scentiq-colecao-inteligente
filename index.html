@@ -240,6 +240,22 @@ section[id]{scroll-margin-top:86px}
  </div>
  <p class="mut small" id="count"></p>
  <div class="grid" id="results"></div>
+ <div class="lock" id="loginBox">
+  <h3>Entrar com o e-mail da compra</h3>
+  <p class="mut">Assinante entra com o mesmo e-mail usado na Hotmart. Crie sua senha ou receba um link mágico no e-mail.</p>
+  <div id="loginForm" style="display:flex;gap:8px;max-width:560px;margin:auto;flex-wrap:wrap">
+   <input id="loginEmail" type="email" placeholder="Seu e-mail da compra" autocomplete="email" style="flex:1;min-width:200px">
+   <input id="loginPass" type="password" placeholder="Sua senha" autocomplete="current-password" style="flex:1;min-width:160px">
+   <button class="btn" id="loginBtn">Entrar</button>
+   <button class="btn alt" id="signupBtn">Criar conta</button>
+   <button class="btn alt" id="magicBtn">Link mágico</button>
+  </div>
+  <div id="loginState" style="display:none">
+   <p class="mut" id="loginWho"></p>
+   <button class="btn alt" id="logoutBtn">Sair</button>
+  </div>
+  <p class="small" id="loginMsg" role="status"></p>
+ </div>
  <div class="lock" id="gate">
   <h3>Já é membro pioneiro?</h3>
   <p class="mut">Digite o código de acesso recebido após a assinatura para liberar o catálogo completo neste aparelho.</p>
@@ -248,7 +264,7 @@ section[id]{scroll-margin-top:86px}
    <button class="btn" id="unlock">Liberar acesso</button>
   </div>
   <p class="small" id="gateMsg"></p>
-  <p class="mut small">Em breve, login individual com o e-mail da compra. Por enquanto, seu código de membro continua valendo normalmente.</p>
+  <p class="mut small">O código de membro continua valendo como reserva. Quem assinou também pode entrar acima com o e-mail da compra.</p>
  </div>
 </section>
 
@@ -593,6 +609,59 @@ $("#unlock").onclick=async()=>{
  if(hash===FOUNDER_HASH){unlocked=true;localStorage.setItem("scentiq_founder","1");$("#demoNote").textContent="Acesso de membro pioneiro ativo neste aparelho: catálogo completo liberado.";render();}
  else $("#gateMsg").textContent="Código não reconhecido. Confira o código recebido após a assinatura.";
 };
+
+/* ===== Login individual do assinante (Supabase Auth REST) ===== */
+let SB=null;
+const loginMsg=t=>{$("#loginMsg").textContent=t;};
+async function sbConfig(){if(SB)return SB;const r=await fetch("/api/config");if(!r.ok)throw new Error("login ainda não configurado");SB=await r.json();return SB;}
+function saveSession(d,email){const exp=d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600);localStorage.setItem("scentiq_session",JSON.stringify({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:exp,email:(d.user&&d.user.email)||email}));}
+function getSession(){try{return JSON.parse(localStorage.getItem("scentiq_session")||"null");}catch(e){return null;}}
+async function refreshSession(sess){const c=await sbConfig();const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sess.refresh_token})});if(!r.ok)return null;const d=await r.json();saveSession(d,sess.email);return getSession();}
+async function checkSubscriber(sess){
+ const c=await sbConfig();
+ const r=await fetch(c.supabaseUrl+"/rest/v1/assinantes?select=status,email&email=eq."+encodeURIComponent(sess.email.toLowerCase()),{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+sess.access_token}});
+ if(!r.ok)throw new Error("não consegui conferir sua assinatura agora");
+ const rows=await r.json();
+ return rows.length&&rows[0].status==="ativo";
+}
+function showLoginState(sess,ativo){
+ $("#loginForm").style.display=sess?"none":"flex";
+ $("#loginState").style.display=sess?"block":"none";
+ if(sess)$("#loginWho").textContent="Você entrou como "+sess.email+(ativo?" — assinatura ativa, catálogo completo liberado.":" — assinatura ainda não ativa neste e-mail.");
+}
+async function applySession(sess){
+ if(!sess){showLoginState(null,false);return;}
+ if(sess.expires_at*1000<Date.now()+60000){sess=await refreshSession(sess);if(!sess){localStorage.removeItem("scentiq_session");showLoginState(null,false);loginMsg("Sua sessão expirou. Entre de novo.");return;}}
+ try{
+  const ativo=await checkSubscriber(sess);
+  showLoginState(sess,ativo);
+  if(ativo){unlocked=true;$("#demoNote").textContent="Assinatura ativa: catálogo completo liberado para "+sess.email+".";render();}
+  else loginMsg("Seu acesso libera após a confirmação da Hotmart com este mesmo e-mail. Se acabou de pagar, aguarde alguns minutos e entre de novo. O código de membro continua valendo como reserva.");
+ }catch(e){showLoginState(sess,false);loginMsg("Entrei, mas "+e.message+". Tente de novo em instantes.");}
+}
+async function authCall(path,body){
+ const c=await sbConfig();
+ const r=await fetch(c.supabaseUrl+path,{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(d.msg||d.message||d.error_description||"não foi possível concluir");
+ return d;
+}
+function loginFields(){const email=$("#loginEmail").value.trim().toLowerCase(),pass=$("#loginPass").value;if(!email||!email.includes("@"))throw new Error("digite o e-mail da compra");return{email,pass};}
+$("#loginBtn").onclick=async()=>{try{const{email,pass}=loginFields();if(!pass)throw new Error("digite sua senha ou use o link mágico");loginMsg("Entrando…");const d=await authCall("/auth/v1/token?grant_type=password",{email,password:pass});saveSession(d,email);$("#loginPass").value="";loginMsg("");await applySession(getSession());}catch(e){loginMsg(e.message==="Invalid login credentials"?"E-mail ou senha não conferem. Se é a primeira vez, toque em Criar conta ou Link mágico.":e.message);}};
+$("#signupBtn").onclick=async()=>{try{const{email,pass}=loginFields();if(pass.length<6)throw new Error("crie uma senha com pelo menos 6 caracteres");loginMsg("Criando sua conta…");const d=await authCall("/auth/v1/signup",{email,password:pass});$("#loginPass").value="";if(d.access_token){saveSession(d,email);loginMsg("");await applySession(getSession());}else loginMsg("Conta criada. Confirme pelo e-mail que enviamos e depois entre aqui.");}catch(e){loginMsg(e.message);}};
+$("#magicBtn").onclick=async()=>{try{const{email}=loginFields();loginMsg("Enviando link…");await authCall("/auth/v1/otp",{email,create_user:true,options:{email_redirect_to:location.origin+location.pathname}});loginMsg("Link enviado para "+email+". Abra o e-mail neste aparelho e toque no link para entrar.");}catch(e){loginMsg(e.message);}};
+$("#logoutBtn").onclick=async()=>{const sess=getSession();try{if(sess&&SB)await fetch(SB.supabaseUrl+"/auth/v1/logout",{method:"POST",headers:{apikey:SB.supabaseAnonKey,Authorization:"Bearer "+sess.access_token}});}catch(e){}localStorage.removeItem("scentiq_session");unlocked=localStorage.getItem("scentiq_founder")==="1"||(+localStorage.getItem("scentiq_trial_exp")||0)>Date.now();showLoginState(null,false);loginMsg("Você saiu.");render();};
+(async()=>{
+ // Retorno do link mágico: tokens vêm no fragmento da URL
+ if(location.hash.includes("access_token=")){
+  const h=new URLSearchParams(location.hash.slice(1));
+  saveSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")||3600},"");
+  history.replaceState(null,"",location.pathname+location.search);
+  try{const c=await sbConfig();const r=await fetch(c.supabaseUrl+"/auth/v1/user",{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+h.get("access_token")}});if(r.ok){const u=await r.json();const sess=getSession();sess.email=u.email;localStorage.setItem("scentiq_session",JSON.stringify(sess));}}catch(e){}
+ }
+ const sess=getSession();if(sess)applySession(sess);
+})();
+/* ===== fim login individual ===== */
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 load().catch(e=>{$("#count").textContent="Erro ao carregar o catálogo: "+e.message;});
 </script>
