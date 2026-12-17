@@ -129,12 +129,12 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 <section>
  <h2>O que o acesso de membro pioneiro inclui</h2>
  <div class="grid">
-  <div class="card"><h3>Catálogo completo</h3><p>Nicho, designer, árabes, inspirados e contratipos nacionais, com pirâmide de notas, acordes, ocasiões e estações.</p></div>
-  <div class="card"><h3>Batalha de alternativas</h3><p>Original e alternativa de perfil semelhante lado a lado, com faixa estimada de semelhança, tipo de relação e consenso — sem promessa de clone idêntico.</p></div>
-  <div class="card"><h3>Minha coleção</h3><p>Marque tenho, quero e testei. O diagnóstico simples aponta redundâncias e lacunas para o próximo frasco acrescentar de verdade.</p></div>
-  <div class="card"><h3>Assistente IA do ScentIQ</h3><p>Pergunte em linguagem natural — “dupe do Layton”, “escritório no calor até R$300” — e receba resposta a partir do nosso catálogo, com sua privacidade respeitada.</p></div>
-  <div class="card"><h3>Radar de Tendências</h3><p>Seleção revisada toda semana: pares mais procurados, originais em alta, árabes e contratipos nacionais fortes, alertas de reformulação e calor brasileiro. </p></div>
-  <div class="card"><h3>Honestidade auditada</h3><p>Preço estimado e semelhança em faixa honesta. Desempenho é o que as pessoas relatam, nunca promessa.</p></div>
+  <div class="card"><h3 class="gold-title">Catálogo completo</h3><p>Nicho, designer, árabes, inspirados e contratipos nacionais, com pirâmide de notas, acordes, ocasiões e estações.</p></div>
+  <div class="card"><h3 class="gold-title">Batalha de alternativas</h3><p>Original e alternativa de perfil semelhante lado a lado, com faixa estimada de semelhança, tipo de relação e consenso — sem promessa de clone idêntico.</p></div>
+  <div class="card"><h3 class="gold-title">Minha coleção</h3><p>Marque tenho, quero e testei. O diagnóstico simples aponta redundâncias e lacunas para o próximo frasco acrescentar de verdade.</p></div>
+  <div class="card"><h3 class="gold-title">Assistente IA do ScentIQ</h3><p>Pergunte em linguagem natural — “dupe do Layton”, “escritório no calor até R$300” — e receba resposta a partir do nosso catálogo, com sua privacidade respeitada.</p></div>
+  <div class="card"><h3 class="gold-title">Radar de Tendências</h3><p>Seleção revisada toda semana: pares mais procurados, originais em alta, árabes e contratipos nacionais fortes, alertas de reformulação e calor brasileiro. </p></div>
+  <div class="card"><h3 class="gold-title">Honestidade auditada</h3><p>Preço estimado e semelhança em faixa honesta. Desempenho é o que as pessoas relatam, nunca promessa.</p></div>
  </div>
 </section>
 
@@ -165,7 +165,7 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 </section>
 
 <section id="assistente">
- <h2>Assistente IA do ScentIQ</h2>
+ <h2 class="gold-title">Assistente IA do ScentIQ</h2>
  <div class="ai-box">
   <p><span class="badge">Pergunte do seu jeito</span></p>
   <p class="mut">Pergunte do seu jeito. O Assistente entende ocasião, orçamento, calor e potência, e responde a partir do catálogo do ScentIQ. Semelhança é faixa estimada e preço é estimativa, nunca garantia.</p>
@@ -185,7 +185,7 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 </section>
 
 <section id="radar" class="trend">
- <h2>Radar de Tendências</h2>
+ <h2 class="gold-title">Radar de Tendências</h2>
  <p class="mut"><span class="badge">Atualizado em 16 de dezembro de 2026</span> Seleção feita a partir do que os brasileiros mais procuram e comentam sobre perfumes. Revisada toda semana.</p>
  <div class="grid">
   <div class="card"><h3 class="gold-title">Pares mais procurados</h3><p class="small mut">Consenso nas três frentes pesquisadas:</p><ul>
@@ -275,7 +275,7 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 </section>
 
 <section id="colecao">
- <h2>Minha coleção</h2>
+ <h2 class="gold-title">Minha coleção</h2>
  <div class="card" id="diag"><p class="mut">Marque perfumes como <b>tenho</b>, <b>quero</b> ou <b>testei</b> no detalhe de cada perfume. Fica salvo só neste aparelho.</p></div>
 </section>
 
@@ -492,7 +492,7 @@ function detail(slug){
  const alts=DATA.relationships.filter(r=>r.original_slug===slug);
  const asAlt=DATA.relationships.filter(r=>r.alternative_slug===slug);
  const relLabel={alternativa_direta:"Alternativa direta",mesma_vibe:"Mesma vibe",mesmo_universo:"Mesmo universo",divergente:"Divergente — cuidado",evidencia_insuficiente:"Evidência insuficiente"};
- const battle=alts.length?`<h3>Batalha de alternativas</h3>`+alts.map(r=>{const a=bySlug[r.alternative_slug];if(!a)return"";const eco=(p.price&&a.price)?p.price-a.price:null;
+ const battle=alts.length?`<h3 class="gold-title">Batalha de alternativas</h3>`+alts.map(r=>{const a=bySlug[r.alternative_slug];if(!a)return"";const eco=(p.price&&a.price)?p.price-a.price:null;
   return `<div class="card" style="margin:10px 0"><h4 class="perf-name">${a.brand} ${a.name}</h4>
   <p class="small">${relLabel[r.relation_type]||r.relation_type} · consenso ${r.consensus||"—"} · semelhança estimada ${r.similarity_range?r.similarity_range[0]+"–"+r.similarity_range[1]+"%":"—"} (percepção, não clone idêntico)</p>
   <p><b class="gold">${money(a.price)}</b> <span class="mut small">estimado</span>${eco>0?` · diferença estimada de ${money(eco)} nos preços médios do catálogo (volumes podem diferir)`:""}</p>
@@ -514,7 +514,7 @@ function detail(slug){
   <h3>Ocasiões</h3>${bars(p.occ,{trabalho:"Trabalho",encontro:"Encontro",festa_balada:"Festa",formal_gala:"Formal",esporte:"Esporte"})}
   <h3>Estações</h3>${bars(p.sea,{primavera:"Primavera",verao:"Verão",outono:"Outono",inverno:"Inverno"})}
   ${p.alert?`<p class="small">⚠ ${p.alert}</p>`:""}${p.mac?`<p class="small">Maceração: ${p.mac}</p>`:""}${p.risk?`<p class="small">Risco de compra às cegas: ${p.risk}</p>`:""}
-  <h3>Minha coleção</h3>
+  <h3 class="gold-title">Minha coleção</h3>
   <div class="chips">${["tenho","quero","testei"].map(s=>`<button class="chip ${st===s?'on':''}" onclick="setCol('${slug}','${s}')">${s}</button>`).join("")}</div>
   ${battle}`;
  $("#detail").showModal();
