@@ -105,6 +105,11 @@ h3.gold-title{font-size:1.38rem;line-height:1.18;margin:.2em 0 .55em;letter-spac
 .perf-name{font-weight:700}
 h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 
+.year-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.year-card{background:linear-gradient(160deg,#171205,#0d0d0d);border:1px solid var(--gold);border-radius:16px;padding:18px}
+.year-num{font-family:"Playfair Display",serif;font-size:2.2rem;line-height:1}
+.year-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.launch{color:var(--gold);font-weight:600}
 /* Comparar qualquer dois — mecanismo próprio ScentIQ, sem copiar concorrente */
 .cmp-box{border:1px solid var(--gold);border-radius:22px;padding:24px;background:linear-gradient(160deg,#1a160d,#101010)}
 .cmp-pickers{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}
@@ -264,6 +269,16 @@ h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
   <div class="chips" id="cmpPopular"></div>
   <div id="cmpResult" aria-live="polite"><p class="mut">Escolha dois perfumes acima ou toque num confronto popular.</p></div>
  </div>
+</section>
+<section id="anos">
+ <p class="eyebrow">Lançamentos por ano</p>
+ <h2 class="gold-title">Viaje pelos anos do catálogo</h2>
+ <p class="lead">Navegue por década ou ano usando os lançamentos verificados do nosso catálogo. Ano só aparece quando há fonte pública confiável; quando não há, preferimos não inventar.</p>
+ <div class="year-chip-row" id="decades" aria-label="Décadas"></div>
+ <div class="year-chip-row" id="years" aria-label="Anos"></div>
+ <p class="small mut" id="yearNote"></p>
+ <div class="year-grid" id="yearHighlights"></div>
+ <p class="small mut">Destaques ordenados pela presença nas nossas batalhas e relações de alternativa — critério da casa, sem nota nem ranking de terceiros.</p>
 </section>
 <section id="demo">
  <h2>Demonstração</h2>
@@ -435,7 +450,7 @@ function renderVagas(){
 }
 renderVagas();
 /* ============================================ */
-let DATA={perfumes:[],relationships:[]}, bySlug={}, cat="todos", gender="todos";
+let DATA={perfumes:[],relationships:[]}, bySlug={}, cat="todos", gender="todos", yearSel=null, decadeSel=null;
 const TEST_HASH="41615a38c6324bc860d52ee6ee148829f08ba672817bd5e201b9bb474f0ef206";
 let unlocked = localStorage.getItem("scentiq_founder")==="1";
 (async()=>{const t=new URLSearchParams(location.search).get("teste"); if(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); const hh=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); if(hh===TEST_HASH && !localStorage.getItem("scentiq_trial_exp")) localStorage.setItem("scentiq_trial_exp",String(Date.now()+24*60*60*1000));}
@@ -456,7 +471,7 @@ async function load(){
  const gens=[["todos","Todos"],["masculino","Masculino"],["feminino","Feminino"],["unissex","Compartilhável"]];
  $("#genders").innerHTML=gens.map(([v,l])=>`<button class="chip ${v===gender?'on':''}" data-gender="${v}">${l}</button>`).join("");
  document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll("[data-gender]").forEach(x=>x.classList.toggle("on",x.dataset.gender===gender));render();});
- render(); diag(); initCompare();
+ render(); diag(); initCompare(); initYears();
 }
 function load2(){document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===cat));render();}
 function visible(){
@@ -464,6 +479,8 @@ function visible(){
  const q=norm($("#q").value.trim());
  if(cat!=="todos")list=list.filter(p=>p.cat===cat);
  if(gender!=="todos")list=list.filter(p=>p.gender===gender);
+ if(yearSel)list=list.filter(p=>p.year===yearSel);
+ if(decadeSel)list=list.filter(p=>p.year&&Math.floor(p.year/10)*10===decadeSel);
  if(q)list=list.filter(p=>norm(p.brand+" "+p.name+" "+p.family+" "+p.kw).includes(q));
  const occ=$("#occ").value; if(occ)list=list.filter(p=>(p.occ?.[occ]||0)>=60);
  const mp=$("#maxp").value; if(mp)list=list.filter(p=>p.price!=null&&p.price<=+mp);
@@ -500,7 +517,7 @@ function perfCard(p,extra=""){
   <div>
    <p class="perf-brand">${esc(p.brand)}</p>
    <h3 class="perf-name">${esc(p.name)}</h3>
-   <p class="perf-family">${esc(p.family||"")}${p.gender?" · "+esc(p.gender):""}</p>
+   <p class="perf-family">${esc(p.family||"")}${p.gender?" · "+esc(p.gender):""}</p>${p.year?`<p class="small launch">Lançamento: ${p.year}</p>`:""}
    <span class="cat-seal">${CAT_LABEL[p.cat]||esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="cat-seal">Árabe</span>':""}
    <p class="perf-meta"><b class="gold">${money(p.price)}</b> <span class="mut small">estimado ${p.vol?"/ "+p.vol+" ml":""}</span></p>
    <p class="small">Fixação relatada ${p.perf?.longevity??"—"}/100 · Projeção relatada ${p.perf?.projection??"—"}/100</p>
@@ -537,7 +554,7 @@ function detail(slug){
   <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${bottleFrame(p)}<div>
   <p class="perf-brand">${esc(p.brand)}</p><h2 class="perf-name" style="font-size:2rem">${esc(p.name)}</h2>
   <p><span class="cat-seal">${CAT_LABEL[p.cat]||esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="cat-seal">Árabe</span>':""}</div></div>
-  <p><span class="tag">${p.cat}</span><span class="tag">${p.gender||""}</span>${(p.accords||[]).map(a=>`<span class="tag">${a}</span>`).join("")}</p>
+  ${p.year?`<p class="launch">Lançamento: ${p.year}</p>`:""}<p><span class="tag">${p.cat}</span><span class="tag">${p.gender||""}</span>${(p.accords||[]).map(a=>`<span class="tag">${a}</span>`).join("")}</p>
   <p><b class="gold" style="font-size:1.4rem">${money(p.price)}</b> <span class="mut small">preço médio estimado ${p.vol?"/ "+p.vol+" ml":""}; pode mudar na loja</span></p>
   <h3>Pirâmide</h3>
   <p class="small"><b>Topo:</b> ${(p.notes?.top||[]).join(", ")||"—"}<br><b>Coração:</b> ${(p.notes?.heart||[]).join(", ")||"—"}<br><b>Fundo:</b> ${(p.notes?.base||[]).join(", ")||"—"}</p>
@@ -789,6 +806,28 @@ $("#logoutBtn").onclick=async()=>{const sess=getSession();try{if(sess&&SB)await 
 })();
 /* ===== fim login individual ===== */
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Lançamentos por ano: contagens reais do catálogo ScentIQ */
+function relPresence(slug){return DATA.relationships.filter(r=>r.original_slug===slug||r.alternative_slug===slug).length;}
+function initYears(){
+ const withYear=DATA.perfumes.filter(p=>p.year);
+ const decades=[...new Set(withYear.map(p=>Math.floor(p.year/10)*10))].sort((a,b)=>b-a);
+ const years=[...new Set(withYear.map(p=>p.year))].sort((a,b)=>b-a);
+ const dc=d=>withYear.filter(p=>Math.floor(p.year/10)*10===d).length;
+ const yc=y=>withYear.filter(p=>p.year===y).length;
+ $("#decades").innerHTML=`<button class="chip ${!decadeSel&&!yearSel?'on':''}" data-decade="">Todas as décadas ${withYear.length}</button>`+decades.map(d=>`<button class="chip ${decadeSel===d?'on':''}" data-decade="${d}">Anos ${d} · ${dc(d)}</button>`).join("");
+ $("#years").innerHTML=years.map(y=>`<button class="chip ${yearSel===y?'on':''}" data-year="${y}">${y} · ${yc(y)}</button>`).join("");
+ document.querySelectorAll("[data-decade]").forEach(b=>b.onclick=()=>{decadeSel=b.dataset.decade?+b.dataset.decade:null;yearSel=null;initYears();render();document.querySelector("#demo").scrollIntoView({behavior:"smooth"});});
+ document.querySelectorAll("[data-year]").forEach(b=>b.onclick=()=>{yearSel=+b.dataset.year;decadeSel=null;initYears();render();document.querySelector("#demo").scrollIntoView({behavior:"smooth"});});
+ $("#yearNote").textContent=`${withYear.length} de ${DATA.perfumes.length} perfumes com ano de lançamento verificado. Toque numa década ou ano para filtrar o catálogo abaixo.`;
+ const recent=years.slice(0,5);
+ $("#yearHighlights").innerHTML=recent.map(y=>{
+  const list=withYear.filter(p=>p.year===y);
+  const byGender=g=>list.filter(p=>p.gender===g).sort((a,b)=>relPresence(b.slug)-relPresence(a.slug)).slice(0,2);
+  const line=(label,g)=>{const t=byGender(g);return t.length?`<p class="small"><b class="gold">${label}:</b> ${t.map(p=>`<button class="chip" onclick="detail('${p.slug}')">${esc(p.brand)} ${esc(p.name)}</button>`).join(" ")}</p>`:"";};
+  return `<article class="year-card"><p class="year-num gold-title">${y}</p><p class="mut small">${list.length} lançamento(s) no nosso catálogo</p>${line("Masculino","masculino")}${line("Feminino","feminino")}${line("Compartilhável","unissex")}</article>`;
+ }).join("");
+}
+
 load().catch(e=>{$("#count").textContent="Erro ao carregar o catálogo: "+e.message;});
 </script>
 </body>
