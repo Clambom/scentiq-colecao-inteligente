@@ -98,6 +98,12 @@ section[id]{scroll-margin-top:86px}
 .score-cap{position:relative;display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
 .perf-meta{margin-top:8px}
 @media(max-width:640px){.perf-card{grid-template-columns:92px 1fr;gap:14px;padding:14px}.bottle-frame{width:92px;height:116px}.bottle-frame svg{width:64px;height:96px}.perf-name{font-size:1.3rem}.score-ring{grid-column:2;width:62px;height:62px}}
+
+/* Destaque dourado premium: títulos pedidos e nomes dos perfumes */
+.gold-title,.perf-name{font-family:"Playfair Display",serif;color:var(--gold);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h3.gold-title{font-size:1.38rem;line-height:1.18;margin:.2em 0 .55em;letter-spacing:.01em}
+.perf-name{font-weight:700}
+h4.perf-name{font-size:1.28rem;line-height:1.2;margin:.15em 0 .45em}
 </style>
 </head>
 <body id="top">
@@ -139,12 +145,12 @@ section[id]{scroll-margin-top:86px}
  <h2>Perfume bom não é o mais caro. É o que você usa sem arrependimento.</h2>
  <p class="lead mut">Quem coleciona conhece o roteiro: hype na internet, frasco comprado às cegas, cheiro parecido com três que já estão na prateleira e desempenho que muda no calor brasileiro.</p>
  <div class="grid">
-  <div class="card"><h3>Compra às cegas</h3><p>Nota alta na internet não garante que funciona na sua pele, no seu clima e na sua rotina. O ScentIQ sinaliza risco e recomenda testar antes quando o risco é alto.</p></div>
-  <div class="card"><h3>Redundância na prateleira</h3><p>Mais um baunilha doce, mais um cítrico fresco… A Coleção Inteligente aponta repetições e lacunas para o próximo frasco acrescentar de verdade.</p></div>
-  <div class="card"><h3>Preço e hype</h3><p>Original, árabe e contratipo nacional lado a lado, com preço estimado — sem promessa de clone idêntico ou economia garantida.</p></div>
-  <div class="card"><h3>Reformulação e lote</h3><p>Relatos de variação de lote e reformulação entram como alerta, não como veredito absoluto. Você decide sabendo do risco.</p></div>
-  <div class="card"><h3>Calor brasileiro</h3><p>Perfume potente que elogia à noite pode enjoar no escritório e no verão. Ocasião, estação e dose aparecem antes da compra, não depois.</p></div>
-  <div class="card"><h3>Informação espalhada</h3><p>Notas, acordes, fixação e projeção relatadas, consenso e alternativa semelhante reunidos numa leitura só, em português e sem enrolação.</p></div>
+  <div class="card"><h3 class="gold-title">Compra às cegas</h3><p>Nota alta na internet não garante que funciona na sua pele, no seu clima e na sua rotina. O ScentIQ sinaliza risco e recomenda testar antes quando o risco é alto.</p></div>
+  <div class="card"><h3 class="gold-title">Redundância na prateleira</h3><p>Mais um baunilha doce, mais um cítrico fresco… A Coleção Inteligente aponta repetições e lacunas para o próximo frasco acrescentar de verdade.</p></div>
+  <div class="card"><h3 class="gold-title">Preço e hype</h3><p>Original, árabe e contratipo nacional lado a lado, com preço estimado — sem promessa de clone idêntico ou economia garantida.</p></div>
+  <div class="card"><h3 class="gold-title">Reformulação e lote</h3><p>Relatos de variação de lote e reformulação entram como alerta, não como veredito absoluto. Você decide sabendo do risco.</p></div>
+  <div class="card"><h3 class="gold-title">Calor brasileiro</h3><p>Perfume potente que elogia à noite pode enjoar no escritório e no verão. Ocasião, estação e dose aparecem antes da compra, não depois.</p></div>
+  <div class="card"><h3 class="gold-title">Informação espalhada</h3><p>Notas, acordes, fixação e projeção relatadas, consenso e alternativa semelhante reunidos numa leitura só, em português e sem enrolação.</p></div>
  </div>
 </section>
 
@@ -152,9 +158,9 @@ section[id]{scroll-margin-top:86px}
  <p class="eyebrow">Como funciona</p>
  <h2>Três passos até decidir melhor</h2>
  <div class="steps">
-  <div class="card"><div class="step-num" aria-hidden="true">1</div><h3>Pergunte ou busque</h3><p>Use o Assistente IA — “dupe do Layton”, “escritório no calor até R$300” — ou busque por nome, marca, nota e vibe.</p></div>
-  <div class="card"><div class="step-num" aria-hidden="true">2</div><h3>Compare na batalha</h3><p>Veja original e alternativa de perfil semelhante lado a lado: faixa estimada de semelhança, consenso, desempenho relatado e preço estimado.</p></div>
-  <div class="card"><div class="step-num" aria-hidden="true">3</div><h3>Organize e acerte</h3><p>Marque tenho, quero e testei. O diagnóstico mostra redundância, lacunas e qual próximo frasco realmente acrescenta à coleção.</p></div>
+  <div class="card"><div class="step-num" aria-hidden="true">1</div><h3 class="gold-title">Pergunte ou busque</h3><p>Use o Assistente IA — “dupe do Layton”, “escritório no calor até R$300” — ou busque por nome, marca, nota e vibe.</p></div>
+  <div class="card"><div class="step-num" aria-hidden="true">2</div><h3 class="gold-title">Compare na batalha</h3><p>Veja original e alternativa de perfil semelhante lado a lado: faixa estimada de semelhança, consenso, desempenho relatado e preço estimado.</p></div>
+  <div class="card"><div class="step-num" aria-hidden="true">3</div><h3 class="gold-title">Organize e acerte</h3><p>Marque tenho, quero e testei. O diagnóstico mostra redundância, lacunas e qual próximo frasco realmente acrescenta à coleção.</p></div>
  </div>
 </section>
 
@@ -182,7 +188,7 @@ section[id]{scroll-margin-top:86px}
  <h2>Radar de Tendências</h2>
  <p class="mut"><span class="badge">Atualizado em 16 de dezembro de 2026</span> Seleção feita a partir do que os brasileiros mais procuram e comentam sobre perfumes. Revisada toda semana.</p>
  <div class="grid">
-  <div class="card"><h3>Pares mais procurados</h3><p class="small mut">Consenso nas três frentes pesquisadas:</p><ul>
+  <div class="card"><h3 class="gold-title">Pares mais procurados</h3><p class="small mut">Consenso nas três frentes pesquisadas:</p><ul>
    <li>Creed Aventus → Armaf Club de Nuit Intense Man</li>
    <li>Baccarat Rouge 540 → Armaf Club de Nuit Untold</li>
    <li>Angels' Share → Lattafa Khamrah</li>
@@ -190,26 +196,26 @@ section[id]{scroll-margin-top:86px}
    <li>Erba Pura → Orientica Royal Amber</li>
    <li>Sauvage Elixir → Lattafa Asad</li></ul>
    <p class="small">Semelhança é percepção em faixa estimada; lote, maceração e pele mudam o veredito.</p></div>
-  <div class="card"><h3>Originais em alta</h3><ul>
+  <div class="card"><h3 class="gold-title">Originais em alta</h3><ul>
    <li>Louis Vuitton Imagination e Pacific Chill</li>
    <li>Stéphane Humbert Lucas God of Fire</li>
    <li>Ex Nihilo Blue Talisman</li>
    <li>Parfums de Marly Althair, Layton e Valaya</li>
    <li>Xerjoff Naxos e Nishane Hacivat</li></ul>
    <p class="small">São os nomes que mais geram busca por alternativa e batalha de inspirados na curadoria atual.</p></div>
-  <div class="card"><h3>Árabes em destaque</h3><ul>
+  <div class="card"><h3 class="gold-title">Árabes em destaque</h3><ul>
    <li>Lattafa Khamrah e Asad: elogios e valor percebido altos na comunidade pesquisada</li>
    <li>Armaf Club de Nuit Intense Man e Untold</li>
    <li>Al Haramain Amber Oud Rouge e Tobacco Edition</li>
    <li>Maison Alhambra Delilah</li></ul>
    <p class="small">Árabe forte pede dose com juízo: comece com poucas borrifadas, principalmente em ambiente fechado.</p></div>
-  <div class="card"><h3>Contratipos nacionais fortes</h3><ul>
+  <div class="card"><h3 class="gold-title">Contratipos nacionais fortes</h3><ul>
    <li>Nuancielo e In The Box lideram reputação de fixação/projeção relatadas</li>
    <li>Thera, Adel e JA Essence de La Vie vêm fortes na percepção da comunidade</li>
    <li>Maison Viegas e Azza têm opiniões mais divididas por perfume</li></ul>
    <p class="small">Desempenho é percepção relatada, não medição objetiva nem garantia de horas.</p></div>
-  <div class="card"><h3>Alertas de reformulação</h3><p>Relatos recorrentes de variação de lote/reformulação em Aventus, Layton, Silver Mountain Water, Hacivat, Reflection Man e Club de Nuit Intense Man.</p><p class="small">Resenha antiga pode não descrever o frasco de hoje. Quando o risco for alto, decant antes do frasco.</p></div>
-  <div class="card"><h3>Calor brasileiro</h3><p>Perfume doce e potente rende elogio à noite, mas pode enjoar no calor e no escritório. Erba Pura, por exemplo, é relatado com dose típica de 1–2 borrifadas e rejeição para calor/escritório.</p><p class="small">Use o Assistente IA pedindo “no calor” para priorizar estações quentes e ocasião.</p></div>
+  <div class="card"><h3 class="gold-title">Alertas de reformulação</h3><p>Relatos recorrentes de variação de lote/reformulação em Aventus, Layton, Silver Mountain Water, Hacivat, Reflection Man e Club de Nuit Intense Man.</p><p class="small">Resenha antiga pode não descrever o frasco de hoje. Quando o risco for alto, decant antes do frasco.</p></div>
+  <div class="card"><h3 class="gold-title">Calor brasileiro</h3><p>Perfume doce e potente rende elogio à noite, mas pode enjoar no calor e no escritório. Erba Pura, por exemplo, é relatado com dose típica de 1–2 borrifadas e rejeição para calor/escritório.</p><p class="small">Use o Assistente IA pedindo “no calor” para priorizar estações quentes e ocasião.</p></div>
  </div>
 </section>
 
@@ -219,10 +225,10 @@ section[id]{scroll-margin-top:86px}
  <h2>Original × alternativa, sem maquiagem</h2>
  <p class="mut">Exemplos reais do catálogo. Semelhança é <b>faixa estimada de percepção</b>, não clone idêntico. Preços são <b>estimativas de dezembro de 2026</b> — confira na loja antes de comprar.</p>
  <div class="grid">
-  <article class="card"><h3>Creed Aventus × Armaf Club de Nuit Intense Man</h3><div class="vs"><div><p class="mut small">Original · 100 ml</p><p class="battle-price">R$ 2.386,40</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 105 ml</p><p class="battle-price">R$ 340,75</p></div></div><p><span class="badge">Semelhança estimada 75–88%</span></p><p class="small mut">Consenso forte na curadoria. Abertura e secagem têm nuances próprias; lote e maceração mudam a percepção.</p></article>
-  <article class="card"><h3>Parfums de Marly Layton × Al Haramain Détour Noir</h3><div class="vs"><div><p class="mut small">Original · 125 ml</p><p class="battle-price">R$ 2.332,95</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 100 ml</p><p class="battle-price">R$ 329,90</p></div></div><p><span class="badge">Semelhança estimada 75–88%</span></p><p class="small mut">Consenso forte. Doce especiado de noite fria: dose com juízo em ambiente fechado.</p></article>
-  <article class="card"><h3>Baccarat Rouge 540 × Armaf Club de Nuit Untold</h3><div class="vs"><div><p class="mut small">Original · 70 ml</p><p class="battle-price">R$ 4.244,00</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 105 ml</p><p class="battle-price">R$ 430,69</p></div></div><p><span class="badge">Semelhança estimada 85–93%</span></p><p class="small mut">Consenso médio e risco alto de compra às cegas no original: teste na pele antes do frasco.</p></article>
-  <article class="card"><h3>Kilian Angels' Share × Lattafa Khamrah</h3><div class="vs"><div><p class="mut small">Original · 50 ml</p><p class="battle-price">R$ 3.069,50</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 100 ml</p><p class="battle-price">R$ 259,95</p></div></div><p><span class="badge">Semelhança estimada 70–85%</span></p><p class="small mut">Consenso forte. Gourmand quente e doce: brilha no frio, pede cautela no calor brasileiro.</p></article>
+  <article class="card"><h3 class="perf-name">Creed Aventus × Armaf Club de Nuit Intense Man</h3><div class="vs"><div><p class="mut small">Original · 100 ml</p><p class="battle-price">R$ 2.386,40</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 105 ml</p><p class="battle-price">R$ 340,75</p></div></div><p><span class="badge">Semelhança estimada 75–88%</span></p><p class="small mut">Consenso forte na curadoria. Abertura e secagem têm nuances próprias; lote e maceração mudam a percepção.</p></article>
+  <article class="card"><h3 class="perf-name">Parfums de Marly Layton × Al Haramain Détour Noir</h3><div class="vs"><div><p class="mut small">Original · 125 ml</p><p class="battle-price">R$ 2.332,95</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 100 ml</p><p class="battle-price">R$ 329,90</p></div></div><p><span class="badge">Semelhança estimada 75–88%</span></p><p class="small mut">Consenso forte. Doce especiado de noite fria: dose com juízo em ambiente fechado.</p></article>
+  <article class="card"><h3 class="perf-name">Baccarat Rouge 540 × Armaf Club de Nuit Untold</h3><div class="vs"><div><p class="mut small">Original · 70 ml</p><p class="battle-price">R$ 4.244,00</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 105 ml</p><p class="battle-price">R$ 430,69</p></div></div><p><span class="badge">Semelhança estimada 85–93%</span></p><p class="small mut">Consenso médio e risco alto de compra às cegas no original: teste na pele antes do frasco.</p></article>
+  <article class="card"><h3 class="perf-name">Kilian Angels' Share × Lattafa Khamrah</h3><div class="vs"><div><p class="mut small">Original · 50 ml</p><p class="battle-price">R$ 3.069,50</p></div><div class="vs-mid">×</div><div><p class="mut small">Alternativa · 100 ml</p><p class="battle-price">R$ 259,95</p></div></div><p><span class="badge">Semelhança estimada 70–85%</span></p><p class="small mut">Consenso forte. Gourmand quente e doce: brilha no frio, pede cautela no calor brasileiro.</p></article>
  </div>
  <p class="small mut">A diferença de preço acima é apenas a comparação dessas estimativas — não é economia garantida nem promessa de que a alternativa substitui o original para você.</p>
  <div class="cta-row"><a class="btn" href="#demo">Explorar a demonstração</a><a class="btn alt" href="#assistente">Perguntar ao Assistente IA</a></div>
@@ -487,7 +493,7 @@ function detail(slug){
  const asAlt=DATA.relationships.filter(r=>r.alternative_slug===slug);
  const relLabel={alternativa_direta:"Alternativa direta",mesma_vibe:"Mesma vibe",mesmo_universo:"Mesmo universo",divergente:"Divergente — cuidado",evidencia_insuficiente:"Evidência insuficiente"};
  const battle=alts.length?`<h3>Batalha de alternativas</h3>`+alts.map(r=>{const a=bySlug[r.alternative_slug];if(!a)return"";const eco=(p.price&&a.price)?p.price-a.price:null;
-  return `<div class="card" style="margin:10px 0"><h4>${a.brand} ${a.name}</h4>
+  return `<div class="card" style="margin:10px 0"><h4 class="perf-name">${a.brand} ${a.name}</h4>
   <p class="small">${relLabel[r.relation_type]||r.relation_type} · consenso ${r.consensus||"—"} · semelhança estimada ${r.similarity_range?r.similarity_range[0]+"–"+r.similarity_range[1]+"%":"—"} (percepção, não clone idêntico)</p>
   <p><b class="gold">${money(a.price)}</b> <span class="mut small">estimado</span>${eco>0?` · diferença estimada de ${money(eco)} nos preços médios do catálogo (volumes podem diferir)`:""}</p>
   <p class="small mut">${r.rationale||""}</p>
