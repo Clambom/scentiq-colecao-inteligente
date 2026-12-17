@@ -73,6 +73,31 @@ section[id]{scroll-margin-top:86px}
 .plan.featured{border-color:var(--gold);background:linear-gradient(160deg,#1a160d,#111)}
 .plan .btn{margin-top:auto;text-align:center}
 @media(max-width:640px){.navbar-in{gap:10px}.navlinks{gap:12px;font-size:.94rem}.brand b{font-size:1.05rem}}
+
+/* Catálogo premium ScentIQ: preto e dourado, frasco ilustrado genérico */
+#demo .search-wrap{position:relative;margin:18px 0 4px}
+#demo .search-wrap:before{content:"⌕";position:absolute;left:20px;top:50%;transform:translateY(-58%);color:var(--gold);font-size:1.5rem;pointer-events:none}
+#q{border-radius:999px;padding:16px 22px 16px 52px;background:linear-gradient(160deg,#1c1a16,#111);border:1px solid #4a3d18;font-size:1.02rem}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18);outline:none}
+#cats .chip,#genders .chip{padding:10px 18px;font-weight:600;background:#151515;border-color:#3a3320;color:var(--txt)}
+#cats .chip.on,#genders .chip.on{background:linear-gradient(135deg,#f0d47a,#D4AF37 55%,#a8842a);color:#171205;border-color:var(--gold);box-shadow:0 4px 18px rgba(212,175,55,.25)}
+#results{gap:18px}
+.perf-card{display:grid;grid-template-columns:118px 1fr auto;gap:18px;align-items:center;background:linear-gradient(160deg,#1b1b1b,#101010);border:1px solid #4a3d18;border-radius:22px;padding:16px;box-shadow:inset 0 1px 0 rgba(212,175,55,.15)}
+.perf-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.perf-card{transition:transform .18s,border-color .18s}
+.bottle-frame{width:118px;height:142px;border-radius:16px;border:1px solid rgba(212,175,55,.55);background:radial-gradient(circle at 50% 18%,#fffaf0,#f3e7c8 58%,#e4d2a2);display:grid;place-items:center;overflow:hidden}
+.bottle-frame img{width:100%;height:100%;object-fit:contain;background:#fffaf0}
+.bottle-frame svg{width:82px;height:118px}
+.perf-brand{letter-spacing:.24em;text-transform:uppercase;color:#cbbd93;font-size:.72rem;font-weight:700;margin:0}
+.perf-name{font-family:"Playfair Display",serif;font-size:1.55rem;line-height:1.12;margin:4px 0 2px;color:#fff8e7}
+.perf-family{color:var(--mut);margin:0 0 8px}
+.cat-seal{display:inline-block;border:1px solid rgba(212,175,55,.6);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;margin:2px 4px 2px 0;background:rgba(212,175,55,.07)}
+.score-ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--score)*1%),#2c2618 0);position:relative;flex:none}
+.score-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#121212}
+.score-ring b{position:relative;font-family:"Playfair Display",serif;font-size:1.25rem;color:#fff3d6}
+.score-cap{position:relative;display:block;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
+.perf-meta{margin-top:8px}
+@media(max-width:640px){.perf-card{grid-template-columns:92px 1fr;gap:14px;padding:14px}.bottle-frame{width:92px;height:116px}.bottle-frame svg{width:64px;height:96px}.perf-name{font-size:1.3rem}.score-ring{grid-column:2;width:62px;height:62px}}
 </style>
 </head>
 <body id="top">
@@ -206,8 +231,9 @@ section[id]{scroll-margin-top:86px}
 <section id="demo">
  <h2>Demonstração</h2>
  <p class="mut" id="demoNote">Na demonstração você explora uma amostra do catálogo. O acesso de membro pioneiro libera os 503 perfumes e todas as batalhas.</p>
- <input id="q" type="search" placeholder="Buscar por nome, marca, nota ou vibe… ex.: Layton, baunilha, escritório" aria-label="Buscar perfume">
- <div class="chips" id="cats"></div>
+ <div class="search-wrap"><input id="q" type="search" placeholder="Buscar por nome, marca, nota ou vibe… ex.: Layton, baunilha, escritório" aria-label="Buscar perfume"></div>
+ <div class="chips" id="cats" aria-label="Categorias"></div>
+ <div class="chips" id="genders" aria-label="Gênero"></div>
  <div class="grid" style="grid-template-columns:1fr 1fr">
   <select id="occ" aria-label="Ocasião"><option value="">Todas as ocasiões</option><option value="trabalho">Trabalho/escritório</option><option value="encontro">Encontro</option><option value="festa_balada">Festa</option><option value="formal_gala">Formal</option><option value="esporte">Esporte</option></select>
   <select id="maxp" aria-label="Preço máximo"><option value="">Qualquer preço estimado</option><option value="200">Até R$200</option><option value="400">Até R$400</option><option value="1000">Até R$1.000</option></select>
@@ -356,7 +382,7 @@ function renderVagas(){
 }
 renderVagas();
 /* ============================================ */
-let DATA={perfumes:[],relationships:[]}, bySlug={}, cat="todos";
+let DATA={perfumes:[],relationships:[]}, bySlug={}, cat="todos", gender="todos";
 const TEST_HASH="41615a38c6324bc860d52ee6ee148829f08ba672817bd5e201b9bb474f0ef206";
 let unlocked = localStorage.getItem("scentiq_founder")==="1";
 (async()=>{const t=new URLSearchParams(location.search).get("teste"); if(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)); const hh=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); if(hh===TEST_HASH && !localStorage.getItem("scentiq_trial_exp")) localStorage.setItem("scentiq_trial_exp",String(Date.now()+24*60*60*1000));}
@@ -370,9 +396,13 @@ else{$("#checkout").addEventListener("click",e=>{e.preventDefault();alert("check
 async function load(){
  DATA=await (await fetch("catalogo.json")).json();
  DATA.perfumes.forEach(p=>bySlug[p.slug]=p);
- const cats=[["todos","Todos"],["nicho","Nicho"],["designer","Designer"],["inspirado","Inspirados/Árabes"],["nacional","Contratipos nacionais"]];
- $("#cats").innerHTML=cats.map(([v,l])=>`<button class="chip ${v===cat?'on':''}" data-cat="${v}">${l}</button>`).join("");
+ const n=v=>v==="todos"?DATA.perfumes.length:DATA.perfumes.filter(p=>p.cat===v).length;
+ const cats=[["todos","Todos"],["nicho","Nicho ◆"],["designer","Designer"],["inspirado","Inspirados"],["nacional","Nacionais"]];
+ $("#cats").innerHTML=cats.map(([v,l])=>`<button class="chip ${v===cat?'on':''}" data-cat="${v}">${l} ${n(v)}</button>`).join("");
  document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;load2();});
+ const gens=[["todos","Todos"],["masculino","Masculino"],["feminino","Feminino"],["unissex","Compartilhável"]];
+ $("#genders").innerHTML=gens.map(([v,l])=>`<button class="chip ${v===gender?'on':''}" data-gender="${v}">${l}</button>`).join("");
+ document.querySelectorAll("[data-gender]").forEach(b=>b.onclick=()=>{gender=b.dataset.gender;document.querySelectorAll("[data-gender]").forEach(x=>x.classList.toggle("on",x.dataset.gender===gender));render();});
  render(); diag();
 }
 function load2(){document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on",b.dataset.cat===cat));render();}
@@ -380,22 +410,57 @@ function visible(){
  let list=DATA.perfumes;
  const q=norm($("#q").value.trim());
  if(cat!=="todos")list=list.filter(p=>p.cat===cat);
+ if(gender!=="todos")list=list.filter(p=>p.gender===gender);
  if(q)list=list.filter(p=>norm(p.brand+" "+p.name+" "+p.family+" "+p.kw).includes(q));
  const occ=$("#occ").value; if(occ)list=list.filter(p=>(p.occ?.[occ]||0)>=60);
  const mp=$("#maxp").value; if(mp)list=list.filter(p=>p.price!=null&&p.price<=+mp);
  return list;
 }
+
+const CAT_LABEL={nicho:"Nicho ◆",designer:"Designer",inspirado:"Inspirado",nacional:"Nacional"};
+function initials(t){return (t||"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();}
+function bottleSVG(p){
+ const h=[...p.slug].reduce((a,c)=>a+c.charCodeAt(0),0), shape=h%3;
+ const fam=norm(p.family||"");
+ const liquid=/baunilha|gourmand|doce|ambar|oriental/.test(fam)?"#8a5a1d":/citric|fresco|aquat|verde|aromat/.test(fam)?"#7d9b76":/floral|rosa/.test(fam)?"#b98a9a":/amadeir|couro|oud/.test(fam)?"#4a3421":"#6b5a2e";
+ const body=shape===0?'<rect x="18" y="34" width="44" height="72" rx="7"/>':shape===1?'<rect x="22" y="30" width="36" height="76" rx="16"/>':'<path d="M24 106 L28 42 Q40 32 52 42 L56 106 Z"/>';
+ return `<svg viewBox="0 0 80 118" role="img" aria-label="Frasco ilustrado genérico de ${esc(p.brand)} ${esc(p.name)}">
+  <rect x="31" y="8" width="18" height="16" rx="3" fill="#2b2b2b" stroke="#D4AF37"/>
+  <rect x="35" y="24" width="10" height="10" fill="#D4AF37"/>
+  <g fill="${liquid}" stroke="#D4AF37" stroke-width="1.6">${body}</g>
+  <rect x="27" y="58" width="26" height="30" rx="3" fill="#f7efdb" stroke="#D4AF37"/>
+  <text x="40" y="72" text-anchor="middle" font-family="Playfair Display,serif" font-size="12" font-weight="700" fill="#171205">${esc(initials(p.brand))}</text>
+  <text x="40" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" letter-spacing="1" fill="#6b5a2e">${esc(initials(p.name))}</text>
+ </svg>`;
+}
+function bottleFrame(p){
+ /* image_url: preencher SOMENTE com foto licenciada/autorizada; sem licença, fica o frasco ilustrado */
+ const img=p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.brand)} ${esc(p.name)}" loading="lazy" onerror="this.remove()">`:"";
+ return `<div class="bottle-frame">${img}${img?"":bottleSVG(p)}</div>`;
+}
+function perfCard(p,extra=""){
+ const perf=[p.perf?.longevity,p.perf?.projection].filter(v=>typeof v==="number");
+ const score=perf.length?Math.round(perf.reduce((a,b)=>a+b,0)/perf.length):null;
+ const ring=score==null?"":`<div><div class="score-ring" style="--score:${score}" role="img" aria-label="Desempenho relatado ${score} de 100"><span><b>${score}</b><span class="score-cap">desemp.</span></span></div></div>`;
+ return `<article class="card perf perf-card" data-slug="${p.slug}" tabindex="0">
+  ${bottleFrame(p)}
+  <div>
+   <p class="perf-brand">${esc(p.brand)}</p>
+   <h3 class="perf-name">${esc(p.name)}</h3>
+   <p class="perf-family">${esc(p.family||"")}${p.gender?" · "+esc(p.gender):""}</p>
+   <span class="cat-seal">${CAT_LABEL[p.cat]||esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="cat-seal">Árabe</span>':""}
+   <p class="perf-meta"><b class="gold">${money(p.price)}</b> <span class="mut small">estimado ${p.vol?"/ "+p.vol+" ml":""} · confiança ${esc(p.conf||"—")} · ${esc(p.pdate||"")}</span></p>
+   <p class="small">Fixação relatada ${p.perf?.longevity??"—"}/100 · Projeção relatada ${p.perf?.projection??"—"}/100</p>
+   ${extra}
+  </div>
+  ${ring}
+ </article>`;
+}
 function render(){
  let list=visible(); const total=list.length;
  if(!unlocked)list=list.slice(0,DEMO_LIMIT);
  $("#count").textContent=unlocked?`${total} perfume(s) no catálogo completo.`:`Demonstração: mostrando ${list.length} de ${total} resultado(s). Membros pioneiros veem tudo.`;
- $("#results").innerHTML=list.map(p=>`
-  <article class="card perf" data-slug="${p.slug}" tabindex="0">
-   <span class="tag">${p.cat}</span>${(p.tags||[]).includes("arabe")?'<span class="tag">árabe</span>':""}
-   <h3>${p.brand} ${p.name}</h3><p class="mut small">${p.family||""} · ${p.gender||""}</p>
-   <p><b class="gold">${money(p.price)}</b> <span class="mut small">estimado ${p.vol?"/ "+p.vol+" ml":""} · confiança ${p.conf||"—"} · ${p.pdate||""}</span></p>
-   <p class="small">Fixação ${p.perf?.longevity??"—"}/100 · Projeção ${p.perf?.projection??"—"}/100</p>
-  </article>`).join("")||'<p class="mut">Nenhum perfume encontrado com esses filtros.</p>';
+ $("#results").innerHTML=list.map(p=>perfCard(p)).join("")||'<p class="mut">Nenhum perfume encontrado com esses filtros.</p>';
  document.querySelectorAll(".perf").forEach(el=>el.onclick=()=>detail(el.dataset.slug));
  if(unlocked)$("#gate").style.display="none";
 }
@@ -416,7 +481,9 @@ function detail(slug){
  const st=collection[slug]||"";
  $("#detail").innerHTML=`
   <button class="chip" onclick="document.querySelector('#detail').close()">Fechar ✕</button>
-  <h2>${p.brand} ${p.name}</h2>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${bottleFrame(p)}<div>
+  <p class="perf-brand">${esc(p.brand)}</p><h2 class="perf-name" style="font-size:2rem">${esc(p.name)}</h2>
+  <p><span class="cat-seal">${CAT_LABEL[p.cat]||esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="cat-seal">Árabe</span>':""}</div></div>
   <p><span class="tag">${p.cat}</span><span class="tag">${p.gender||""}</span>${(p.accords||[]).map(a=>`<span class="tag">${a}</span>`).join("")}</p>
   <p><b class="gold" style="font-size:1.4rem">${money(p.price)}</b> <span class="mut small">preço médio estimado ${p.vol?"/ "+p.vol+" ml":""} · confiança ${p.conf||"—"} · estimativa de ${p.pdate||"16/12/2026"}; pode mudar</span></p>
   <h3>Pirâmide</h3>
@@ -450,15 +517,7 @@ function diag(){
 
 /* ===== Assistente IA local (sem backend, sem chave, teto zero) ===== */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function aiCard(p,extra=""){
- return `<article class="card perf" data-slug="${p.slug}" tabindex="0">
-  <span class="tag">${esc(p.cat)}</span>${(p.tags||[]).includes("arabe")?'<span class="tag">árabe</span>':""}
-  <h3>${esc(p.brand)} ${esc(p.name)}</h3>
-  <p class="mut small">${esc(p.family||"")} · ${esc(p.gender||"")}</p>
-  <p><b class="gold">${money(p.price)}</b> <span class="mut small">estimado ${p.vol?"/ "+p.vol+" ml":""} · confiança ${esc(p.conf||"—")} · ${esc(p.pdate||"16/12/2026")}; pode mudar</span></p>
-  <p class="small">Fixação relatada ${p.perf?.longevity??"—"}/100 · Projeção relatada ${p.perf?.projection??"—"}/100 (percepção, sem garantia de horas)</p>
-  ${extra}</article>`;
-}
+function aiCard(p,extra=""){return perfCard(p,extra);}
 function aiBind(){document.querySelectorAll("#aiAnswer .perf").forEach(el=>el.onclick=()=>detail(el.dataset.slug));}
 function findPerfume(text){
  const t=" "+norm(text)+" ";
